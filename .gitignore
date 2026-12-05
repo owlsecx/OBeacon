@@ -1,0 +1,4 @@
+# build output
+/OBeacon
+/obeacon
+*.sample.log
