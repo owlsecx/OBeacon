@@ -4,17 +4,17 @@
 logs · Zeek · CSV · JSON · live sockets · beaconing score with explanation</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
-  <img src="https://img.shields.io/badge/Category-ONet-0a0a0a?style=flat-square&labelColor=b30000" alt="Category ONet"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
-  <img src="https://img.shields.io/badge/Go-1.22%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Go 1.22+"/>
-  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000" alt="Deps stdlib only"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-ONet-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Go-1.22%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OBeacon/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OBeacon/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -62,7 +62,8 @@ or the local `/proc/net/tcp`, and never phones anywhere itself. That is OBeacon.
 - **Live socket monitor** — watches `/proc/net/tcp`, names the owning process
 - Whole-directory analysis, allow-list (IPs / CIDRs / domains), private-IP filter
 - Sample generator in 4 formats for testing
-- Reports: TXT / JSON, clipboard, history, settings; full CLI (`--json`)
+- Reports: TXT / JSON / HTML, clipboard, history, settings; full CLI (`--json`)
+- Lines without a destination (cron jobs, status messages) are counted, never scored
 
 ---
 
@@ -76,7 +77,7 @@ or the local `/proc/net/tcp`, and never phones anywhere itself. That is OBeacon.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OBeacon` from the
-[v1.0 release](https://github.com/owlsecx/OBeacon/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OBeacon/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OBeacon
@@ -102,6 +103,8 @@ OBeacon --file conn.log --json
 OBeacon --dir /var/log/ --group dstport --top 20
 OBeacon --live -t 60                  # watch local sockets for 60s
 OBeacon --sample demo.log --format zeek --beacon 60 --jitter 10
+
+OBeacon --file conn.log --save beacons.html    # one self-contained page
 ```
 
 ---
@@ -119,9 +122,11 @@ doc.go
 engines.go
 format.go
 help.go
+html.go
 input.go
 log_parsing.go
 main.go
+report_html.go
 modules.go
 scoring.go
 settings.go

@@ -28,6 +28,9 @@ func runAnalyzePaths(ctx context.Context, paths []string, groupMode, filter stri
 	if err != nil {
 		return nil, err
 	}
+	if len(events) == 0 && st.Filtered > 0 {
+		return nil, fmt.Errorf("all %d connections are private or on the allow-list", st.Filtered)
+	}
 	if len(events) == 0 {
 		return nil, fmt.Errorf("no timestamped connections found (%d lines read). Supported: text with timestamps, Zeek conn.log, CSV with headers, JSON lines", st.Lines)
 	}
@@ -67,6 +70,7 @@ func runManual(input string) (*Report, error) {
 	}
 	b := &beacon{Key: "manual series", Dst: "manual"}
 	scoreBeacon(b, times, nil)
+	last.beacons = []*beacon{b} // the exit status speaks about this series too
 	r := detailReport(b)
 	r.Test = "Manual Timestamp Analysis"
 	r.Target = fmt.Sprintf("%d timestamps", len(times))

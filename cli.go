@@ -41,7 +41,7 @@ func cliUsage() {
 	u.F("--count N", "Sample check-ins (default 60)")
 	u.H("Output")
 	u.F("--json", "Print the report as JSON")
-	u.F("--save FILE", "Also save the report (.json → JSON)")
+	u.F("--save FILE", "Also save the report (.txt .json .html)")
 	u.F("--no-color", "Disable ANSI colours")
 	u.F("--version", "Show version")
 	u.P("")

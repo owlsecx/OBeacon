@@ -31,6 +31,8 @@ type event struct {
 
 type parseStats struct {
 	Files, Lines, Parsed, NoTime, Filtered int
+	NoDst                                  int      // a time but no destination: not a connection
+	Unread                                 []string // files that could not be read to their end
 	Formats                                map[string]int
 }
 
@@ -427,6 +429,10 @@ func parseFile(ctx context.Context, path string, st *parseStats, out *[]event) e
 		if format == "" {
 			format = "text"
 		}
+		if ev.dst == "(unknown)" {
+			st.NoDst++
+			continue
+		}
 		if (CFG.IgnorePrivate && isPrivate(ev.dst)) || allowed(ev.dst) {
 			st.Filtered++
 			continue
@@ -492,6 +498,7 @@ func loadEvents(ctx context.Context, paths []string, show bool) ([]event, parseS
 				endLive()
 				return nil, st, err
 			}
+			st.Unread = append(st.Unread, filepath.Base(f)+": "+err.Error())
 		}
 	}
 	if show {

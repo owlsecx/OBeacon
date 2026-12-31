@@ -237,8 +237,14 @@ func buildReport(title, target string, beacons []*beacon, st *parseStats, groupM
 		}
 		sort.Strings(fm)
 		r.Add("Formats", strings.Join(fm, ", "))
+		if st.NoDst > 0 {
+			r.Note(fmt.Sprintf("%s line(s) with a time but no destination were left out.", groupDigits(int64(st.NoDst))))
+		}
+		for _, u := range st.Unread {
+			r.Note("Not read completely: " + u)
+		}
 		r.Add("Lines", fmt.Sprintf("%s read · %s with time · %s filtered", groupDigits(int64(st.Lines)),
-			groupDigits(int64(st.Parsed+st.Filtered)), groupDigits(int64(st.Filtered))))
+			groupDigits(int64(st.Parsed+st.Filtered+st.NoDst)), groupDigits(int64(st.Filtered))))
 	}
 	r.Add("Grouped by", groupNames[groupMode])
 	r.Add("Analyzed", fmt.Sprintf("%d groups with ≥ %d events", len(beacons), CFG.MinEvents))
